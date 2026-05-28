@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Mohit Saini - Robotics Engineer & AI Developer from Jaipur, India. Portfolio showcasing projects in robotics, AI, computer vision and embedded systems."/>
+<meta property="og:title" content="Mohit Saini | Robotics & AI Engineer"/>
+<meta property="og:description" content="B.Tech ECE student | ROS2 | AI/ML | Computer Vision | Quadruped Robots"/>
+<title>Mohit Saini | Robotics & AI Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@200;300;400;600;700;900&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --bg:#030712;
+    --bg2:#0a0f1e;
+    --bg3:#0f172a;
+    --blue:#3b82f6;
+    --cyan:#22d3ee;
+    --purple:#a78bfa;
+    --glow:0 0 20px rgba(59,130,246,0.4);
+    --font:'Exo 2',sans-serif;
+    --mono:'JetBrains Mono',monospace;
+  }
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:#e2e8f0;font-family:var(--font);overflow-x:hidden;cursor:none;}
+
+  /* Custom Cursor */
+  #cursor{position:fixed;width:12px;height:12px;background:var(--cyan);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform 0.1s;mix-blend-mode:difference;}
+  #cursor-ring{position:fixed;width:36px;height:36px;border:1px solid rgba(34,211,238,0.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all 0.15s ease;}
+
+  /* Scrollbar */
+  ::-webkit-scrollbar{width:4px;}
+  ::-webkit-scrollbar-track{background:var(--bg);}
+  ::-webkit-scrollbar-thumb{background:var(--blue);border-radius:2px;}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;background:rgba(3,7,18,0.85);backdrop-filter:blur(12px);border-bottom:0.5px solid rgba(59,130,246,0.15);}
+  .nav-logo{font-size:1.1rem;font-weight:700;letter-spacing:2px;color:var(--cyan);font-family:var(--mono);}
+  .nav-links{display:flex;gap:2rem;}
+  .nav-links a{color:#94a3b8;text-decoration:none;font-size:0.8rem;letter-spacing:1.5px;text-transform:uppercase;transition:color 0.3s;}
+  .nav-links a:hover{color:var(--cyan);}
+
+  /* HERO */
+  #hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 8vw;position:relative;overflow:hidden;}
+  .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(59,130,246,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,0.05) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;}
+  .hero-glow{position:absolute;top:20%;left:40%;width:600px;height:600px;background:radial-gradient(circle,rgba(59,130,246,0.08) 0%,transparent 70%);pointer-events:none;}
+  .hero-tag{font-family:var(--mono);font-size:0.75rem;color:var(--blue);letter-spacing:3px;margin-bottom:1rem;opacity:0;animation:fadeUp 0.8s 0.2s forwards;}
+  .hero-name{font-size:clamp(3rem,8vw,7rem);font-weight:900;line-height:1;letter-spacing:-2px;margin-bottom:0.5rem;opacity:0;animation:fadeUp 0.8s 0.4s forwards;}
+  .hero-name span{background:linear-gradient(135deg,#fff 30%,var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+  .hero-roles{font-family:var(--mono);font-size:1rem;color:var(--cyan);margin-bottom:1.5rem;min-height:1.5em;opacity:0;animation:fadeUp 0.8s 0.6s forwards;}
+  .hero-desc{max-width:560px;color:#94a3b8;line-height:1.8;margin-bottom:2.5rem;font-size:0.95rem;opacity:0;animation:fadeUp 0.8s 0.8s forwards;}
+  .hero-btns{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeUp 0.8s 1s forwards;}
+  .btn-primary{padding:0.8rem 2rem;background:var(--blue);color:#fff;border:none;font-family:var(--font);font-size:0.85rem;font-weight:600;letter-spacing:1px;text-decoration:none;cursor:none;transition:all 0.3s;clip-path:polygon(8px 0%,100% 0%,100% calc(100% - 8px),calc(100% - 8px) 100%,0% 100%,0% 8px);}
+  .btn-primary:hover{background:var(--cyan);color:#000;}
+  .btn-outline{padding:0.8rem 2rem;background:transparent;color:var(--cyan);border:1px solid rgba(34,211,238,0.4);font-family:var(--font);font-size:0.85rem;font-weight:600;letter-spacing:1px;text-decoration:none;cursor:none;transition:all 0.3s;clip-path:polygon(8px 0%,100% 0%,100% calc(100% - 8px),calc(100% - 8px) 100%,0% 100%,0% 8px);}
+  .btn-outline:hover{background:rgba(34,211,238,0.1);border-color:var(--cyan);}
+  .hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.5rem;color:#475569;font-size:0.7rem;letter-spacing:2px;animation:bounce 2s infinite;}
+  .scroll-line{width:1px;height:40px;background:linear-gradient(transparent,var(--blue));}
+
+  /* SECTIONS */
+  section{padding:6rem 8vw;}
+  .section-tag{font-family:var(--mono);font-size:0.7rem;color:var(--blue);letter-spacing:3px;text-transform:uppercase;margin-bottom:0.5rem;}
+  .section-title{font-size:clamp(2rem,4vw,3rem);font-weight:700;margin-bottom:3rem;letter-spacing:-1px;}
+  .section-title span{color:var(--cyan);}
+
+  /* ABOUT */
+  #about{background:var(--bg2);}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+  .about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+  .stat-card{background:rgba(59,130,246,0.05);border:0.5px solid rgba(59,130,246,0.2);padding:1.5rem;position:relative;overflow:hidden;}
+  .stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--cyan));}
+  .stat-num{font-size:2.5rem;font-weight:900;color:var(--cyan);line-height:1;}
+  .stat-label{font-size:0.8rem;color:#64748b;margin-top:0.25rem;letter-spacing:1px;}
+  .about-text p{color:#94a3b8;line-height:1.9;margin-bottom:1rem;font-size:0.95rem;}
+  .about-text strong{color:#e2e8f0;}
+
+  /* SKILLS */
+  #skills{background:var(--bg);}
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;}
+  .skill-cat{background:var(--bg2);border:0.5px solid rgba(59,130,246,0.15);padding:2rem;position:relative;overflow:hidden;transition:border-color 0.3s;}
+  .skill-cat:hover{border-color:rgba(34,211,238,0.4);}
+  .skill-cat-title{font-size:0.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--cyan);margin-bottom:1.5rem;font-family:var(--mono);}
+  .skill-tags{display:flex;flex-wrap:wrap;gap:0.5rem;}
+  .skill-tag{padding:0.35rem 0.75rem;background:rgba(59,130,246,0.08);border:0.5px solid rgba(59,130,246,0.25);font-size:0.8rem;color:#cbd5e1;font-family:var(--mono);transition:all 0.3s;}
+  .skill-tag:hover{background:rgba(59,130,246,0.2);color:var(--cyan);border-color:var(--cyan);}
+
+  /* PROJECTS */
+  #projects{background:var(--bg2);}
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem;}
+  .project-card{background:var(--bg);border:0.5px solid rgba(59,130,246,0.15);padding:2rem;position:relative;overflow:hidden;transition:all 0.4s;cursor:none;}
+  .project-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(59,130,246,0.03),transparent);opacity:0;transition:opacity 0.3s;}
+  .project-card:hover{border-color:rgba(34,211,238,0.4);transform:translateY(-4px);}
+  .project-card:hover::after{opacity:1;}
+  .project-num{font-family:var(--mono);font-size:0.7rem;color:rgba(59,130,246,0.5);margin-bottom:1rem;letter-spacing:2px;}
+  .project-title{font-size:1.1rem;font-weight:700;margin-bottom:0.75rem;color:#f1f5f9;}
+  .project-desc{font-size:0.85rem;color:#64748b;line-height:1.7;margin-bottom:1.5rem;}
+  .project-tags{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.5rem;}
+  .project-tag{padding:0.2rem 0.6rem;background:rgba(167,139,250,0.08);border:0.5px solid rgba(167,139,250,0.25);font-size:0.72rem;color:#a78bfa;font-family:var(--mono);}
+  .project-links{display:flex;gap:1rem;}
+  .project-link{font-size:0.8rem;color:#3b82f6;text-decoration:none;letter-spacing:1px;transition:color 0.3s;font-family:var(--mono);}
+  .project-link:hover{color:var(--cyan);}
+  .project-card.featured{border-color:rgba(34,211,238,0.3);grid-column:span 2;}
+  .project-card.featured .project-title{font-size:1.4rem;}
+
+  /* EXPERIENCE */
+  #experience{background:var(--bg);}
+  .timeline{position:relative;padding-left:2rem;}
+  .timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(var(--blue),var(--purple),transparent);}
+  .timeline-item{position:relative;margin-bottom:3rem;}
+  .timeline-dot{position:absolute;left:-2.35rem;top:0.25rem;width:12px;height:12px;border-radius:50%;border:2px solid var(--cyan);background:var(--bg);}
+  .timeline-period{font-family:var(--mono);font-size:0.7rem;color:var(--blue);letter-spacing:2px;margin-bottom:0.5rem;}
+  .timeline-role{font-size:1.1rem;font-weight:700;color:#f1f5f9;margin-bottom:0.25rem;}
+  .timeline-org{font-size:0.85rem;color:var(--cyan);margin-bottom:0.75rem;}
+  .timeline-points{list-style:none;}
+  .timeline-points li{font-size:0.85rem;color:#94a3b8;line-height:1.8;padding-left:1rem;position:relative;}
+  .timeline-points li::before{content:'▸';position:absolute;left:0;color:var(--blue);}
+
+  /* ACHIEVEMENTS */
+  #achievements{background:var(--bg2);}
+  .achievements-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;}
+  .achievement-card{background:var(--bg);border:0.5px solid rgba(59,130,246,0.15);padding:1.5rem;display:flex;gap:1rem;align-items:flex-start;transition:border-color 0.3s;}
+  .achievement-card:hover{border-color:rgba(167,139,250,0.4);}
+  .achievement-rank{font-family:var(--mono);font-size:1.8rem;font-weight:900;color:rgba(59,130,246,0.3);line-height:1;min-width:3rem;}
+  .achievement-rank.gold{color:rgba(234,179,8,0.6);}
+  .achievement-rank.silver{color:rgba(148,163,184,0.6);}
+  .achievement-rank.bronze{color:rgba(180,83,9,0.5);}
+  .achievement-title{font-size:0.9rem;font-weight:600;color:#e2e8f0;margin-bottom:0.25rem;}
+  .achievement-event{font-size:0.8rem;color:#64748b;}
+
+  /* CERTIFICATIONS */
+  #certs{background:var(--bg);}
+  .certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;}
+  .cert-card{background:var(--bg2);border:0.5px solid rgba(59,130,246,0.15);padding:1.25rem;transition:all 0.3s;}
+  .cert-card:hover{border-color:rgba(34,211,238,0.3);background:rgba(34,211,238,0.03);}
+  .cert-issuer{font-size:0.7rem;color:var(--blue);letter-spacing:2px;text-transform:uppercase;font-family:var(--mono);margin-bottom:0.5rem;}
+  .cert-name{font-size:0.9rem;color:#e2e8f0;line-height:1.4;}
+
+  /* CONTACT */
+  #contact{background:var(--bg2);text-align:center;}
+  .contact-inner{max-width:600px;margin:0 auto;}
+  .contact-subtitle{color:#64748b;margin-bottom:2rem;font-size:0.95rem;line-height:1.8;}
+  .contact-links{display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;margin-bottom:3rem;}
+  .contact-link{display:flex;align-items:center;gap:0.5rem;padding:0.75rem 1.5rem;border:0.5px solid rgba(59,130,246,0.3);color:#94a3b8;text-decoration:none;font-size:0.85rem;font-family:var(--mono);transition:all 0.3s;}
+  .contact-link:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(34,211,238,0.05);}
+  .contact-email{font-size:1.2rem;color:var(--cyan);font-family:var(--mono);}
+
+  /* FOOTER */
+  footer{padding:2rem 8vw;border-top:0.5px solid rgba(59,130,246,0.1);display:flex;justify-content:space-between;align-items:center;color:#334155;font-size:0.75rem;font-family:var(--mono);}
+
+  /* ANIMATIONS */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(-8px);}}
+  @keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+  .cursor-blink::after{content:'|';animation:blink 1s infinite;color:var(--cyan);}
+
+  /* SCROLL REVEAL */
+  .reveal{opacity:0;transform:translateY(30px);transition:all 0.7s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+
+  /* MOBILE */
+  @media(max-width:768px){
+    nav{padding:1rem;}
+    .nav-links{gap:1rem;}
+    .nav-links a{font-size:0.7rem;}
+    section{padding:4rem 6vw;}
+    .about-grid{grid-template-columns:1fr;}
+    .project-card.featured{grid-column:span 1;}
+    footer{flex-direction:column;gap:0.5rem;text-align:center;}
+    body{cursor:auto;}
+    #cursor,#cursor-ring{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">MS.init()</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#achievements">Awards</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-tag">// ROBOTICS &amp; AI ENGINEER</div>
+  <h1 class="hero-name"><span>Mohit Saini</span></h1>
+  <div class="hero-roles cursor-blink" id="typed-roles"></div>
+  <p class="hero-desc">B.Tech ECE student at Arya College, Jaipur — building intelligent machines and systems at the intersection of robotics, AI, and embedded engineering. Passionate about turning science fiction into working hardware.</p>
+  <div class="hero-btns">
+    <a href="#projects" class="btn-primary">Explore Projects</a>
+    <a href="#contact" class="btn-outline">Get in Touch</a>
+    <a href="https://linkedin.com/in/mohit-saini-298066335" target="_blank" class="btn-outline">LinkedIn ↗</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>SCROLL</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-tag">// 01 — WHO I AM</div>
+  <h2 class="section-title">About <span>Me</span></h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm <strong>Mohit Saini</strong>, a robotics and AI enthusiast currently pursuing B.Tech in Electronics and Communication Engineering at Arya College of Engineering and IT, Jaipur.</p>
+      <p>My work lives at the boundary of <strong>hardware and intelligence</strong> — building robots that walk, arms that listen to gestures, and AI systems that understand human emotion. I'm driven by the belief that the best engineers don't just write code — they architect systems that interact with the physical world.</p>
+      <p>As <strong>Co-Lead of the Robotics Club</strong> at Arya College, I mentor peers and push collaborative projects from concept to prototype. When I'm not coding, I'm designing 3D parts or diving into research papers.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card reveal"><div class="stat-num">5+</div><div class="stat-label">MAJOR PROJECTS</div></div>
+      <div class="stat-card reveal"><div class="stat-num">4+</div><div class="stat-label">CERTIFICATIONS</div></div>
+      <div class="stat-card reveal"><div class="stat-num">1st</div><div class="stat-label">MNIT JAIPUR WIN</div></div>
+      <div class="stat-card reveal"><div class="stat-num">6+</div><div class="stat-label">HACKATHONS</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-tag">// 02 — TECHNICAL STACK</div>
+  <h2 class="section-title">Skills &amp; <span>Technologies</span></h2>
+  <div class="skills-grid">
+    <div class="skill-cat reveal">
+      <div class="skill-cat-title">Programming Languages</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">C</span>
+        <span class="skill-tag">C++</span>
+      </div>
+    </div>
+    <div class="skill-cat reveal">
+      <div class="skill-cat-title">AI &amp; Computer Vision</div>
+      <div class="skill-tags">
+        <span class="skill-tag">AI / ML</span>
+        <span class="skill-tag">OpenCV</span>
+        <span class="skill-tag">GenAI</span>
+        <span class="skill-tag">Computer Vision</span>
+        <span class="skill-tag">Facial Recognition</span>
+      </div>
+    </div>
+    <div class="skill-cat reveal">
+      <div class="skill-cat-title">Robotics &amp; Embedded</div>
+      <div class="skill-tags">
+        <span class="skill-tag">ROS2</span>
+        <span class="skill-tag">Arduino</span>
+        <span class="skill-tag">ESP8266</span>
+        <span class="skill-tag">IoT Systems</span>
+        <span class="skill-tag">Mechatronics</span>
+      </div>
+    </div>
+    <div class="skill-cat reveal">
+      <div class="skill-cat-title">Tools &amp; Platforms</div>
+      <div class="skill-tags">
+        <span class="skill-tag">GitHub</span>
+        <span class="skill-tag">Linux</span>
+        <span class="skill-tag">Wokwi</span>
+        <span class="skill-tag">3D Mechanical Design</span>
+        <span class="skill-tag">Robot Simulation</span>
+      </div>
+    </div>
+    <div class="skill-cat reveal">
+      <div class="skill-cat-title">Specialized Domains</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Geospatial Intelligence</span>
+        <span class="skill-tag">Terrain Modeling</span>
+        <span class="skill-tag">Teleoperation</span>
+        <span class="skill-tag">Navigation Systems</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-tag">// 03 — WHAT I'VE BUILT</div>
+  <h2 class="section-title">Featured <span>Projects</span></h2>
+  <div class="projects-grid">
+
+    <div class="project-card featured reveal">
+      <div class="project-num">PROJECT_01 — FLAGSHIP</div>
+      <div class="project-title">Quadruped Robot Dog</div>
+      <p class="project-desc">A four-legged autonomous robot inspired by Boston Dynamics' Spot. Features wireless remote control and a fully functional locomotion system — each leg engineered for dynamic stability and terrain adaptability. This project bridges mechanical design, embedded control, and AI-assisted navigation.</p>
+      <div class="project-tags">
+        <span class="project-tag">ROS2</span>
+        <span class="project-tag">Embedded C</span>
+        <span class="project-tag">3D Design</span>
+        <span class="project-tag">Locomotion AI</span>
+        <span class="project-tag">Wireless Control</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/mohitsaini6655" target="_blank" class="project-link">GitHub ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">PROJECT_02</div>
+      <div class="project-title">Gesture-Controlled Robotic Arm</div>
+      <p class="project-desc">A robotic arm controlled via real-time hand gesture recognition using computer vision. Smooth motion achieved by integrating sensor data with OpenCV-based tracking pipeline.</p>
+      <div class="project-tags">
+        <span class="project-tag">OpenCV</span>
+        <span class="project-tag">Python</span>
+        <span class="project-tag">Servo Control</span>
+        <span class="project-tag">MediaPipe</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/mohitsaini6655" target="_blank" class="project-link">GitHub ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">PROJECT_03</div>
+      <div class="project-title">CalmNest — AI Mental Health Assistant</div>
+      <p class="project-desc">An emotion-aware AI chatbot using facial expression recognition combined with PHQ-9 and GAD-7 mental health scoring systems to provide intelligent emotional wellness tracking.</p>
+      <div class="project-tags">
+        <span class="project-tag">AI/ML</span>
+        <span class="project-tag">GenAI</span>
+        <span class="project-tag">Face Recognition</span>
+        <span class="project-tag">Python</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/mohitsaini6655" target="_blank" class="project-link">GitHub ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">PROJECT_04</div>
+      <div class="project-title">Smart Energy Meter</div>
+      <p class="project-desc">An IoT-based smart energy monitoring system with real-time power tracking, remote control capability, and electricity cost estimation — designed for smart home integration.</p>
+      <div class="project-tags">
+        <span class="project-tag">IoT</span>
+        <span class="project-tag">ESP8266</span>
+        <span class="project-tag">Arduino</span>
+        <span class="project-tag">Sensors</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/mohitsaini6655" target="_blank" class="project-link">GitHub ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">PROJECT_05</div>
+      <div class="project-title">Landslide Detection via Chandrayaan</div>
+      <p class="project-desc">Lunar surface analysis using Chandrayaan satellite imagery to detect landslides and boulders. Applied OpenCV image processing for terrain analysis — contributing to space science research.</p>
+      <div class="project-tags">
+        <span class="project-tag">OpenCV</span>
+        <span class="project-tag">Geospatial AI</span>
+        <span class="project-tag">Terrain Modeling</span>
+        <span class="project-tag">ISRO Data</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/mohitsaini6655" target="_blank" class="project-link">GitHub ↗</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-tag">// 04 — JOURNEY</div>
+  <h2 class="section-title">Experience &amp; <span>Education</span></h2>
+  <div class="timeline">
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">JAN 2026 – FEB 2026</div>
+      <div class="timeline-role">AI & Machine Learning Intern</div>
+      <div class="timeline-org">Edunet Foundation (AICTE & IBM SkillsBuild)</div>
+      <ul class="timeline-points">
+        <li>Completed a 6-week internship focused on AI and ML methodologies</li>
+        <li>Worked on AI-based problem solving and real-world industry applications</li>
+        <li>Gained practical exposure to industry-level AI tools and workflows</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">JUN 2025 – AUG 2025</div>
+      <div class="timeline-role">Robotics & AI Industrial Trainee</div>
+      <div class="timeline-org">MyEquation – Robo AI Program</div>
+      <ul class="timeline-points">
+        <li>45-day industrial program in Robotics, Automation, and AI</li>
+        <li>Worked with ROS2, robot simulation, teleoperation, and navigation systems</li>
+        <li>Built and simulated robotics projects using ROS2 and modern tools</li>
+        <li>Explored ML concepts for intelligent robotic applications</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">AUG 2023 – PRESENT</div>
+      <div class="timeline-role">B.Tech — Electronics & Communication Engineering</div>
+      <div class="timeline-org">Arya College of Engineering and I.T., Jaipur</div>
+      <ul class="timeline-points">
+        <li>Co-Lead, Robotics Club — driving collaborative tech projects</li>
+        <li>Management Team Member — Geo Spatial Intelligence Hackathon 2026</li>
+        <li>Active contributor to robotics and AI research projects</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-tag">// 05 — RECOGNITION</div>
+  <h2 class="section-title">Achievements &amp; <span>Awards</span></h2>
+  <div class="achievements-grid">
+    <div class="achievement-card reveal">
+      <div class="achievement-rank gold">1st</div>
+      <div>
+        <div class="achievement-title">Rajasthan Vigyan Mahotsav</div>
+        <div class="achievement-event">MNIT Jaipur</div>
+      </div>
+    </div>
+    <div class="achievement-card reveal">
+      <div class="achievement-rank silver">2nd</div>
+      <div>
+        <div class="achievement-title">Projectathon 2.0</div>
+        <div class="achievement-event">Arya College of Engineering</div>
+      </div>
+    </div>
+    <div class="achievement-card reveal">
+      <div class="achievement-rank bronze">7th</div>
+      <div>
+        <div class="achievement-title">HACKSTORM 24-Hour Hackathon</div>
+        <div class="achievement-event">JEC Kukas</div>
+      </div>
+    </div>
+    <div class="achievement-card reveal">
+      <div class="achievement-rank">15th</div>
+      <div>
+        <div class="achievement-title">ACE Hack 5.0</div>
+        <div class="achievement-event">UEM Jaipur</div>
+      </div>
+    </div>
+    <div class="achievement-card reveal">
+      <div class="achievement-rank" style="font-size:1rem;margin-top:0.3rem;">✦</div>
+      <div>
+        <div class="achievement-title">Geo Spatial Intelligence Hackathon</div>
+        <div class="achievement-event">Participant — Management Team 2026</div>
+      </div>
+    </div>
+    <div class="achievement-card reveal">
+      <div class="achievement-rank" style="font-size:1rem;margin-top:0.3rem;">✦</div>
+      <div>
+        <div class="achievement-title">Bharatiya Antariksh Hackathon 2025</div>
+        <div class="achievement-event">ISRO National Participant</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certs">
+  <div class="section-tag">// 06 — CREDENTIALS</div>
+  <h2 class="section-title">Certifi<span>cations</span></h2>
+  <div class="certs-grid">
+    <div class="cert-card reveal">
+      <div class="cert-issuer">MyEquation</div>
+      <div class="cert-name">Robo-AI Industrial Training Program</div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-issuer">IBM SkillsBuild</div>
+      <div class="cert-name">Artificial Intelligence Fundamentals</div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-issuer">Edunet Foundation (AICTE)</div>
+      <div class="cert-name">AI & ML Internship Certificate</div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-issuer">Forage</div>
+      <div class="cert-name">GenAI Virtual Experience Program</div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-issuer">Google</div>
+      <div class="cert-name">Gemini Certified University Student</div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-issuer">Google</div>
+      <div class="cert-name">Gemini for Google Workspace</div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-issuer">OpenCV</div>
+      <div class="cert-name">OpenCV and Python</div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-issuer">VLSI</div>
+      <div class="cert-name">VLSI for Beginners</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-tag" style="text-align:center;">// 07 — LET'S CONNECT</div>
+  <h2 class="section-title">Get in <span>Touch</span></h2>
+  <div class="contact-inner">
+    <p class="contact-subtitle">Open to internships, research collaborations, hackathon teams, and freelance robotics/AI projects. If you're building something ambitious — let's talk.</p>
+    <div class="contact-links">
+      <a href="mailto:sk.mohit.saini123@gmail.com" class="contact-link">✉ Email</a>
+      <a href="https://linkedin.com/in/mohit-saini-298066335" target="_blank" class="contact-link">LinkedIn ↗</a>
+      <a href="https://github.com/mohitsaini6655" target="_blank" class="contact-link">GitHub ↗</a>
+    </div>
+    <div class="contact-email">sk.mohit.saini123@gmail.com</div>
+    <p style="color:#334155;font-size:0.75rem;margin-top:0.5rem;font-family:var(--mono);">+91 7737746655 · Jaipur, Rajasthan, India</p>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Mohit Saini</span>
+  <span>ROBOTICS · AI · INNOVATION</span>
+</footer>
+
+<script>
+// Cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px';});
+(function animRing(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing);})();
+
+// Typing effect
+const roles=['Robotics Engineer','AI Developer','ROS2 Enthusiast','Computer Vision Engr','Embedded Systems Dev'];
+let ri=0,ci=0,deleting=false;
+const el=document.getElementById('typed-roles');
+function type(){
+  const word=roles[ri];
+  if(!deleting){
+    el.textContent=word.slice(0,ci+1);ci++;
+    if(ci===word.length){deleting=true;setTimeout(type,1800);return;}
+  } else {
+    el.textContent=word.slice(0,ci-1);ci--;
+    if(ci===0){deleting=false;ri=(ri+1)%roles.length;}
+  }
+  setTimeout(type,deleting?60:90);
+}
+type();
+
+// Scroll reveal
+const reveals=document.querySelectorAll('.reveal');
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.1});
+reveals.forEach(r=>obs.observe(r));
+</script>
+</body>
+</html>
